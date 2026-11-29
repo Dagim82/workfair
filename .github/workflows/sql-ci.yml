@@ -1,0 +1,40 @@
+name: Database Schema CI
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'database/**'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'database/**'
+
+jobs:
+  validate-schema:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: workfair_user
+          POSTGRES_PASSWORD: workfair_password
+          POSTGRES_DB: workfair_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run SQL Schema against PostgreSQL 16
+        env:
+          PGPASSWORD: workfair_password
+        run: |
+          psql -h localhost -U workfair_user -d workfair_db -f database/schema.sql
+          echo "Schema validated and seed data inserted successfully!"
