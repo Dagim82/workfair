@@ -1,0 +1,86 @@
+digraph Reports_Mockups {
+    graph [rankdir=TB, bgcolor="#FFFFFF", pad="0.3", nodesep="0.5", ranksep="0.6", fontname="Helvetica"];
+    node [shape=none, fontname="Helvetica"];
+
+    Report1 [label=<
+        <table border="2" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#FFFFFF" color="#1F4E79" style="rounded">
+            <tr><td bgcolor="#1F4E79" align="left" colspan="3"><font color="#FFFFFF"><b>  REPORT 1: Student Project Kanban &amp; Milestone Progress Dashboard</b></font></td></tr>
+            <tr><td bgcolor="#EBF3FB" align="left" colspan="3">
+                <b>Course:</b> INSY2052 | <b>Team:</b> Group 9 (Section 1) | <b>Project:</b> WORKFAIR | <b>Milestone 2:</b> SRS &amp; SDS (85% Done) | <b>Health:</b> <font color="green"><b>● GREEN</b></font>
+            </td></tr>
+            <tr bgcolor="#2F5597">
+                <td align="center"><font color="#FFFFFF"><b>TO DO (0)</b></font></td>
+                <td align="center"><font color="#FFFFFF"><b>IN PROGRESS (1)</b></font></td>
+                <td align="center"><font color="#FFFFFF"><b>DONE / VERIFIED (6)</b></font></td>
+            </tr>
+            <tr>
+                <td align="center" bgcolor="#FAFAFA"><font color="#888888"><i>All tasks assigned &amp; moving!</i></font></td>
+                <td align="left" bgcolor="#FFFDF0">
+                    <table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#FFFFFF">
+                        <tr><td bgcolor="#FFF2CC"><b>3.2 Interface Design</b></td></tr>
+                        <tr><td><b>Assignee:</b> Elilta Workineh</td></tr>
+                        <tr><td><b>Due:</b> Today 23:59 EAT</td></tr>
+                        <tr><td><font color="#B25900"><b>[ High Priority | 4 Screens ]</b></font></td></tr>
+                    </table>
+                </td>
+                <td align="left" bgcolor="#F4FAF4">
+                    <table border="1" cellborder="0" cellspacing="0" cellpadding="2" bgcolor="#FFFFFF">
+                        <tr><td bgcolor="#D9EAD3"><b>2.1.1 &amp; 2.1.2 Problems (Dawit N.)</b> [PDF Proof ✓]</td></tr>
+                        <tr><td bgcolor="#D9EAD3"><b>2.1.3 Requirements (Abigia G.)</b> [DOC Proof ✓]</td></tr>
+                        <tr><td bgcolor="#D9EAD3"><b>2.2.1 DFD 0 &amp; 1 (Blen Tsegaye)</b> [PNG Proof ✓]</td></tr>
+                        <tr><td bgcolor="#D9EAD3"><b>2.2.2 Decision Logic (Meles D.)</b> [DOC Proof ✓]</td></tr>
+                        <tr><td bgcolor="#D9EAD3"><b>2.2.3 ER Modeling (Ammar / Blen)</b> [PNG Proof ✓]</td></tr>
+                        <tr><td bgcolor="#D9EAD3"><b>3.1 Database Design (Dagim Y.)</b> [Git SHA ✓]</td></tr>
+                    </table>
+                </td>
+            </tr>
+            <tr><td bgcolor="#F4F6F9" align="left" colspan="3">
+                <b>Personal Contribution Index (Dagim Yeneneh):</b> <b>CI = 92.5 / 100</b> (Group Avg: 84.0 | Gap: +10.1% | Status: Active)
+            </td></tr>
+        </table>
+    >];
+
+    Report2 [label=<
+        <table border="2" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#FFFFFF" color="#1F4E79" style="rounded">
+            <tr><td bgcolor="#1F4E79" align="left" colspan="6"><font color="#FFFFFF"><b>  REPORT 2: Instructor Multi-Group Governance &amp; Early-Warning Grid</b></font></td></tr>
+            <tr><td bgcolor="#EBF3FB" align="left" colspan="6">
+                <b>Course:</b> INSY2052 System Analysis &amp; Design | <b>Section:</b> 1 | <b>Active Teams:</b> 15 Groups | <b>Filtered by:</b> Risk Level
+            </td></tr>
+            <tr bgcolor="#2F5597">
+                <td align="center"><font color="#FFFFFF"><b>Group</b></font></td>
+                <td align="center"><font color="#FFFFFF"><b>Project Title</b></font></td>
+                <td align="center"><font color="#FFFFFF"><b>Current Stage</b></font></td>
+                <td align="center"><font color="#FFFFFF"><b>Slip Forecast</b></font></td>
+                <td align="center"><font color="#FFFFFF"><b>Flagged Members</b></font></td>
+                <td align="center"><font color="#FFFFFF"><b>Health Status (DT 2)</b></font></td>
+            </tr>
+            <tr>
+                <td align="center"><b>Group 4</b></td>
+                <td align="left">Campus Bus Tracker</td>
+                <td align="center">Milestone 2 (SRS)</td>
+                <td align="center"><font color="red"><b>+4 Days Slippage</b></font></td>
+                <td align="center"><font color="red"><b>2 Inactive (5+ Days)</b></font></td>
+                <td align="center" bgcolor="#FCE5CD"><font color="#B45F06"><b>● RED (Critical)</b></font></td>
+            </tr>
+            <tr>
+                <td align="center"><b>Group 7</b></td>
+                <td align="left">Dormitory Maintenance</td>
+                <td align="center">Milestone 2 (SRS)</td>
+                <td align="center"><font color="#B45F06"><b>+1 Day Slippage</b></font></td>
+                <td align="center">0 Inactive</td>
+                <td align="center" bgcolor="#FFF2CC"><font color="#7F6000"><b>● YELLOW (Watch)</b></font></td>
+            </tr>
+            <tr>
+                <td align="center"><b>Group 9</b></td>
+                <td align="left"><b>WORKFAIR</b></td>
+                <td align="center"><b>Milestone 2 (SDS)</b></td>
+                <td align="center"><font color="green"><b>0 Days (On Track)</b></font></td>
+                <td align="center"><b>0 Inactive</b></td>
+                <td align="center" bgcolor="#D9EAD3"><font color="#274E13"><b>● GREEN (Healthy)</b></font></td>
+            </tr>
+            <tr><td bgcolor="#F4F6F9" align="center" colspan="6">
+                <font color="#1F4E79"><b>[ Click any group row to inspect deliverable proofs or leave optional advisory feedback ]</b></font>
+            </td></tr>
+        </table>
+    >];
+}

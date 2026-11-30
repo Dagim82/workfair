@@ -1,0 +1,31 @@
+digraph UI_Mockups {
+    graph [rankdir=TB, bgcolor="#FFFFFF", pad="0.3", nodesep="0.5", ranksep="0.6", fontname="Helvetica"];
+    node [shape=none, fontname="Helvetica"];
+
+    Form1 [label=<
+        <table border="2" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#FFFFFF" color="#1F4E79" style="rounded">
+            <tr><td bgcolor="#1F4E79" align="left" colspan="2"><font color="#FFFFFF"><b>  FORM 1: Create / Assign Milestone Task (WorkFair)</b></font></td></tr>
+            <tr><td align="right" bgcolor="#F4F6F9"><b>Milestone:</b></td><td align="left">[ Milestone 2: SRS &amp; SDS System Design (Due: Mon Dec 01) ▼ ]</td></tr>
+            <tr><td align="right" bgcolor="#F4F6F9"><b>Task Title:</b></td><td align="left">[ 3.1 Database Design (Logical &amp; Physical DB)                           ]</td></tr>
+            <tr><td align="right" bgcolor="#F4F6F9"><b>Assigned To:</b></td><td align="left">[ Dagim Yeneneh (UGR/0986/17)                                        ▼ ]</td></tr>
+            <tr><td align="right" bgcolor="#F4F6F9"><b>Priority &amp; Est.:</b></td><td align="left">[ Priority: High ▼ ]  [ Est. Duration: 4 Working Days ]</td></tr>
+            <tr><td align="right" bgcolor="#F4F6F9"><b>Prerequisites:</b></td><td align="left">[ Task 2.2.3.2 ER Modeling (Blen Tsegaye)                           ▼ ]</td></tr>
+            <tr><td align="right" bgcolor="#F4F6F9"><b>Due Date:</b></td><td align="left">[ 2026-11-29 23:59 EAT   📅 ] (Validation: Must be &lt;= Milestone Deadline)</td></tr>
+            <tr><td align="right" bgcolor="#F4F6F9"><b>Description:</b></td><td align="left">Map conceptual ERD into 3NF normalized schema, author data dictionary, <br/>create PostgreSQL 16 DDL script, and generate verification diagrams.</td></tr>
+            <tr><td bgcolor="#EBF3FB" align="center" colspan="2"><font color="#1F4E79"><b>[ Cancel ]             [ Save Task to GitHub Board ]</b></font></td></tr>
+        </table>
+    >];
+
+    Form2 [label=<
+        <table border="2" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#FFFFFF" color="#1F4E79" style="rounded">
+            <tr><td bgcolor="#1F4E79" align="left" colspan="2"><font color="#FFFFFF"><b>  FORM 2: Submit Proof-of-Work Deliverable (WorkFair)</b></font></td></tr>
+            <tr><td align="right" bgcolor="#F4F6F9"><b>Task:</b></td><td align="left">[ Task 3.1: Database Design (Assigned to: Dagim Yeneneh)                ▼ ]</td></tr>
+            <tr><td align="right" bgcolor="#F4F6F9"><b>Artifact Type:</b></td><td align="left">(o) Code/SQL Script    ( ) Document (PDF/DOCX)    ( ) Diagram    ( ) Link</td></tr>
+            <tr><td align="right" bgcolor="#F4F6F9"><b>Git Commit SHA:</b></td><td align="left">[ 06dce12789abcdef1234567890abcdef12345678 ] (Verified on GitHub ✓)</td></tr>
+            <tr><td align="right" bgcolor="#F4F6F9"><b>Git Branch:</b></td><td align="left">[ main                                                                 ]</td></tr>
+            <tr><td align="right" bgcolor="#F4F6F9"><b>File Upload:</b></td><td align="center" bgcolor="#FAFAFA"><b>[ 📁 Drag &amp; Drop schema.sql or WORKFAIR_Database_Design.pdf ]</b><br/><font color="#666666" point-size="9">Maximum file size: 50MB | Allowed: .sql, .pdf, .docx, .png, .zip</font></td></tr>
+            <tr><td align="right" bgcolor="#F4F6F9"><b>Summary Notes:</b></td><td align="left">Added 3NF normalized relational schema with 1:N group-student mapping, <br/>PostgreSQL 16 DDL with B-tree indexes, and 300 DPI ER diagram.</td></tr>
+            <tr><td bgcolor="#EBF3FB" align="center" colspan="2"><font color="#1F4E79"><b>[ Cancel ]             [ Submit Deliverable &amp; Log Contribution ]</b></font></td></tr>
+        </table>
+    >];
+}
