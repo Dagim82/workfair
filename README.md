@@ -10,7 +10,6 @@
 ## 📌 Project Overview
 **WORKFAIR** is a web-based academic Software Development Life Cycle (SDLC) governance platform designed to eliminate project free-riding, deadline chaos, and unfair group grading in university coursework. 
 
-Unlike conventional tools (like Telegram or Google Drive) which bury deliverables and lack accountability, WORKFAIR provides:
 1. **Granular Milestone Pacing:** Step-by-step deliverable decomposition ensuring continuous student momentum.
 2. **Proof-of-Work Verification:** Tasks require tangible artifacts—such as uploaded design documents or cryptographic Git commit hashes—preventing last-minute credit claiming.
 3. **Transparent Individual Contribution Index:** Automated, objective tracking of individual effort for fair grading.
@@ -34,64 +33,52 @@ Unlike conventional tools (like Telegram or Google Drive) which bury deliverable
 
 ## 🗄️ Database Architecture (SDS Section 3.1)
 
-The database is designed by **Dagim Yeneneh** and is fully normalized into **Third Normal Form (3NF)** with zero data anomalies.
+Designed by **Dagim Yeneneh**, normalized to **Third Normal Form (3NF)** with zero data anomalies.
 
-### Logical Relational Schema
+### Relationship Model & Cardinality (1 Group : Many Students)
+- One Group has **Many Students** ($1:N$).
+- Each Student belongs to exactly **One Group** ($1:1$).
+- Handled via `users.group_id UUID REFERENCES groups(group_id)` with an `is_leader` boolean flag.
+
 ```text
-USERS (user_id [PK], student_id, full_name, email, role, password_hash, created_at)
-GROUPS (group_id [PK], group_name, section, project_title, repository_url, created_at)
-GROUP_MEMBERSHIPS (membership_id [PK], group_id* [FK], user_id* [FK], member_role, joined_at)
-MILESTONES (milestone_id [PK], group_id* [FK], milestone_number, title, due_date, status, teacher_feedback, created_at)
-TASKS (task_id [PK], milestone_id* [FK], title, description, assigned_to* [FK], status, priority, due_date, completed_at)
-DELIVERABLES (deliverable_id [PK], task_id* [FK], uploaded_by* [FK], deliverable_type, file_name, file_url, git_commit_hash, uploaded_at)
-CONTRIBUTION_LOGS (log_id [PK], task_id* [FK], user_id* [FK], action_type, points, details, logged_at)
+GROUPS (group_id [PK], group_name [UNIQUE], section, project_title, repository_url, created_at, updated_at)
+USERS (user_id [PK], group_id* [FK -> GROUPS], student_id [UNIQUE], full_name, email [UNIQUE], role, is_leader, password_hash, created_at)
+MILESTONES (milestone_id [PK], group_id* [FK -> GROUPS], milestone_number, title, due_date, status, teacher_feedback, created_at)
+TASKS (task_id [PK], milestone_id* [FK -> MILESTONES], title, description, assigned_to* [FK -> USERS], status, priority, due_date, completed_at)
+DELIVERABLES (deliverable_id [PK], task_id* [FK -> TASKS], uploaded_by* [FK -> USERS], deliverable_type, file_name, file_url, git_commit_hash, uploaded_at)
+CONTRIBUTION_LOGS (log_id [PK], task_id* [FK -> TASKS], user_id* [FK -> USERS], action_type, points, details, logged_at)
 ```
 
-### Key Design Highlights
-- **Target RDBMS:** PostgreSQL 16
-- **Primary Keys:** Cryptographic UUIDv4 (`gen_random_uuid()`) for decentralized security and clean URLs.
-- **Verification Integrity:** `deliverables` records 40-character Git SHA-1 hashes linking student commits to specific project tasks.
-- **High Performance:** Targeted B-Tree indexes on foreign keys (`milestone_id`, `assigned_to`, `group_id`) guarantee sub-10ms queries.
-
-Full technical documentation:
-- 📖 [Logical Schema Documentation](database/logical_schema.md)
-- 📊 [Physical Data Dictionary](database/data_dictionary.md)
-- 💻 [Executable PostgreSQL DDL Script](database/schema.sql)
+Full documentation and diagrams:
+- 📊 **[Complete Section 3.1 Database Design (Markdown)](SECTION_3_1_DATABASE_DESIGN.md)**
+- 🖼️ **[Entity-Relationship Diagram (300 DPI)](database/er_diagram.png)**
+- 💻 **[PostgreSQL 16 Executable DDL Script](database/schema.sql)**
 
 ---
 
 ## 🛠️ Engineering & Git Workflow (GitHub Only)
 
 Our team strictly adheres to GitHub for engineering collaboration:
-1. **GitHub Issues:** Every milestone task from the teacher guideline is created as an Issue and assigned to the responsible student.
+1. **GitHub Issues:** Every milestone task is created as an Issue and assigned to the responsible student.
 2. **Branching Strategy:**
    - `main`: Production-ready, reviewed documents and code.
    - `feature/<student-name>-<section>`: Personal working branch (e.g., `feature/ammar-survey`, `feature/elilta-screens`).
 3. **Pull Requests:** Direct pushes to `main` are restricted. All contributions require a Pull Request reviewed by Dagim before merging.
-4. **Commit Convention:**
-   - `docs:` for documentation and diagram updates.
-   - `feat:` for schema or feature code additions.
-   - `fix:` for corrections to specifications or bugs.
 
 ---
 
 ## 🚀 Running the Database Locally
 
-### Option A: Using Docker
 ```bash
 docker run --name workfair-db -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=workfair -p 5432:5432 -d postgres:16-alpine
 psql -h localhost -U postgres -d workfair -f database/schema.sql
-```
-
-### Option B: Using Local PostgreSQL
-```bash
-psql -U postgres -d workfair_db -f database/schema.sql
 ```
 
 ---
 
 ## 📂 Deliverables & Presentation Resources
 - 📄 [SDS Section 3.1: Database Design (PDF)](docs/WORKFAIR_Database_Design_Section_3.1.pdf)
+- 📄 [SDS Section 3.1: Database Design (Word .docx)](docs/WORKFAIR_Database_Design_Section_3.1.docx)
 - 📝 [Monday Simple Task Sheet (PDF)](docs/WORKFAIR_Monday_Simple_Tasks.pdf)
 - 🎙️ [Monday Presentation Slide 8 Cheat Sheet](docs/Monday_Presentation_Slide8_CheatSheet.md)
 

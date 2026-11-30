@@ -1,0 +1,122 @@
+digraph WORKFAIR_ERD {
+    graph [
+        rankdir=TB,
+        bgcolor="#FFFFFF",
+        pad="0.4",
+        nodesep="0.6",
+        ranksep="0.8",
+        fontname="Helvetica",
+        fontsize=12,
+        compound=true
+    ];
+    
+    node [
+        shape=none,
+        fontname="Helvetica",
+        fontsize=9
+    ];
+    
+    edge [
+        fontname="Helvetica",
+        fontsize=8,
+        color="#1F4E79",
+        fontcolor="#1F4E79",
+        penwidth=1.5
+    ];
+
+    // ENTITIES
+
+    GROUPS [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#FFFFFF" style="rounded">
+            <tr><td bgcolor="#1F4E79" align="center" colspan="2"><font color="#FFFFFF"><b>GROUPS</b></font></td></tr>
+            <tr><td align="left"><b>PK</b> group_id</td><td align="right">UUID</td></tr>
+            <tr><td align="left">group_name</td><td align="right">VARCHAR(80) [UK]</td></tr>
+            <tr><td align="left">section</td><td align="right">VARCHAR(20)</td></tr>
+            <tr><td align="left">project_title</td><td align="right">VARCHAR(200)</td></tr>
+            <tr><td align="left">repository_url</td><td align="right">VARCHAR(255)</td></tr>
+            <tr><td align="left">created_at</td><td align="right">TIMESTAMPTZ</td></tr>
+        </table>
+    >];
+
+    USERS [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#FFFFFF" style="rounded">
+            <tr><td bgcolor="#1F4E79" align="center" colspan="2"><font color="#FFFFFF"><b>USERS</b></font></td></tr>
+            <tr><td align="left"><b>PK</b> user_id</td><td align="right">UUID</td></tr>
+            <tr><td align="left"><b>FK</b> group_id</td><td align="right">UUID [Nullable]</td></tr>
+            <tr><td align="left">student_id</td><td align="right">VARCHAR(30) [UK]</td></tr>
+            <tr><td align="left">full_name</td><td align="right">VARCHAR(120)</td></tr>
+            <tr><td align="left">email</td><td align="right">VARCHAR(255) [UK]</td></tr>
+            <tr><td align="left">role</td><td align="right">VARCHAR(20)</td></tr>
+            <tr><td align="left">is_leader</td><td align="right">BOOLEAN</td></tr>
+            <tr><td align="left">password_hash</td><td align="right">VARCHAR(255)</td></tr>
+            <tr><td align="left">created_at</td><td align="right">TIMESTAMPTZ</td></tr>
+        </table>
+    >];
+
+    MILESTONES [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#FFFFFF" style="rounded">
+            <tr><td bgcolor="#1F4E79" align="center" colspan="2"><font color="#FFFFFF"><b>MILESTONES</b></font></td></tr>
+            <tr><td align="left"><b>PK</b> milestone_id</td><td align="right">UUID</td></tr>
+            <tr><td align="left"><b>FK</b> group_id</td><td align="right">UUID</td></tr>
+            <tr><td align="left">milestone_number</td><td align="right">SMALLINT</td></tr>
+            <tr><td align="left">title</td><td align="right">VARCHAR(120)</td></tr>
+            <tr><td align="left">description</td><td align="right">TEXT</td></tr>
+            <tr><td align="left">due_date</td><td align="right">TIMESTAMPTZ</td></tr>
+            <tr><td align="left">status</td><td align="right">VARCHAR(20)</td></tr>
+            <tr><td align="left">teacher_feedback</td><td align="right">TEXT</td></tr>
+            <tr><td align="left">created_at</td><td align="right">TIMESTAMPTZ</td></tr>
+        </table>
+    >];
+
+    TASKS [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#FFFFFF" style="rounded">
+            <tr><td bgcolor="#1F4E79" align="center" colspan="2"><font color="#FFFFFF"><b>TASKS</b></font></td></tr>
+            <tr><td align="left"><b>PK</b> task_id</td><td align="right">UUID</td></tr>
+            <tr><td align="left"><b>FK</b> milestone_id</td><td align="right">UUID</td></tr>
+            <tr><td align="left"><b>FK</b> assigned_to</td><td align="right">UUID [Nullable]</td></tr>
+            <tr><td align="left">title</td><td align="right">VARCHAR(150)</td></tr>
+            <tr><td align="left">description</td><td align="right">TEXT</td></tr>
+            <tr><td align="left">status</td><td align="right">VARCHAR(20)</td></tr>
+            <tr><td align="left">priority</td><td align="right">VARCHAR(15)</td></tr>
+            <tr><td align="left">due_date</td><td align="right">TIMESTAMPTZ</td></tr>
+            <tr><td align="left">completed_at</td><td align="right">TIMESTAMPTZ</td></tr>
+        </table>
+    >];
+
+    DELIVERABLES [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#FFFFFF" style="rounded">
+            <tr><td bgcolor="#1F4E79" align="center" colspan="2"><font color="#FFFFFF"><b>DELIVERABLES</b></font></td></tr>
+            <tr><td align="left"><b>PK</b> deliverable_id</td><td align="right">UUID</td></tr>
+            <tr><td align="left"><b>FK</b> task_id</td><td align="right">UUID</td></tr>
+            <tr><td align="left"><b>FK</b> uploaded_by</td><td align="right">UUID</td></tr>
+            <tr><td align="left">deliverable_type</td><td align="right">VARCHAR(30)</td></tr>
+            <tr><td align="left">file_name</td><td align="right">VARCHAR(255)</td></tr>
+            <tr><td align="left">file_url</td><td align="right">VARCHAR(500)</td></tr>
+            <tr><td align="left">git_commit_hash</td><td align="right">VARCHAR(40)</td></tr>
+            <tr><td align="left">uploaded_at</td><td align="right">TIMESTAMPTZ</td></tr>
+        </table>
+    >];
+
+    CONTRIBUTION_LOGS [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#FFFFFF" style="rounded">
+            <tr><td bgcolor="#1F4E79" align="center" colspan="2"><font color="#FFFFFF"><b>CONTRIBUTION_LOGS</b></font></td></tr>
+            <tr><td align="left"><b>PK</b> log_id</td><td align="right">UUID</td></tr>
+            <tr><td align="left"><b>FK</b> task_id</td><td align="right">UUID</td></tr>
+            <tr><td align="left"><b>FK</b> user_id</td><td align="right">UUID</td></tr>
+            <tr><td align="left">action_type</td><td align="right">VARCHAR(40)</td></tr>
+            <tr><td align="left">points</td><td align="right">INTEGER</td></tr>
+            <tr><td align="left">details</td><td align="right">JSONB</td></tr>
+            <tr><td align="left">logged_at</td><td align="right">TIMESTAMPTZ</td></tr>
+        </table>
+    >];
+
+    // RELATIONSHIPS (Crow's Foot style)
+    GROUPS -> USERS [label="1 : N\n(1 group has many students;\n1 student has 1 group)", arrowhead="crow", arrowtail="tee", dir="both"];
+    GROUPS -> MILESTONES [label="1 : N\n(tracks stages)", arrowhead="crow", arrowtail="tee", dir="both"];
+    MILESTONES -> TASKS [label="1 : N\n(contains tasks)", arrowhead="crow", arrowtail="tee", dir="both"];
+    USERS -> TASKS [label="1 : N\n(assigned to)", arrowhead="crow", arrowtail="odot", dir="both"];
+    TASKS -> DELIVERABLES [label="1 : N\n(has proofs)", arrowhead="crow", arrowtail="tee", dir="both"];
+    USERS -> DELIVERABLES [label="1 : N\n(submits)", arrowhead="crow", arrowtail="tee", dir="both"];
+    TASKS -> CONTRIBUTION_LOGS [label="1 : N\n(generates logs)", arrowhead="crow", arrowtail="odot", dir="both"];
+    USERS -> CONTRIBUTION_LOGS [label="1 : N\n(earns points)", arrowhead="crow", arrowtail="tee", dir="both"];
+}
